@@ -1,18 +1,35 @@
 # EPOS4HQ PbPb / OO correlation workflow
 
-中文运行说明。仓库整理自 2026-11-20 核对的服务器代码，提供模拟配置、精简 HTCondor 提交层、独立 MB 中心度和核心 Δφ 计算。**不会自动提交、释放、取消或覆盖已有任务。**
+本仓库包含两条独立的分析流程。**不会自动提交、释放、取消或覆盖已有任务。**
+
+## 当前 Δφ 文章（图 1–9）
+
+入口：[中文复现说明](docs/DPHI.zh.md) · [事件配对](dphi/pairs.py) · [中心度](dphi/model.py) · [同源候选](dphi/ordinal.py) · [统计与比值](dphi/stats.py) · [绘图](dphi/figures.py)
+
+从 EPOS ROOT 和 `.hq2` 原始事件或已完成的 64 组分片计算 Pb–Pb、O–O 的同事例关联。统一输出原始计数、逐箱结果、协方差因子与校验记录，可选生成 9 张矢量图。**这里的全部配对、顺序候选和 r4 严格来源是三种不同的定义。**
+
+```bash
+python3 -m pip install -r dphi/requirements.txt
+python3 -m dphi --help
+make dphi-test
+```
+
+## 独立的 r4 工作流
+
+以下为 2026-11-20 核对的服务器代码，提供模拟配置、精简 HTCondor 提交层、独立 MB 中心度和带标签的跨阶段分析。
 
 开源许可证：**[GPL-3.0-or-later](LICENSE)**。原始 EPOS4HQ 的版权、来源及许可声明继续保留，见 [NOTICE.md](NOTICE.md)。
 
-## 先看这三点
+### r4 使用前先看这三点
 
-1. **本版本是 r4 兼容性重构，不是新的物理结果。** 同源、切选、中心度、误差传播及 ROOT 对象定义保持原样。
+1. **`workflow/` 是 r4 兼容性重构，不是新的物理结果。** 同源、切选、中心度、误差传播及 ROOT 对象定义保持原样。
 2. **OS−SS 仍是服务器 r4 已实现的“原始事件差汇总，最后面积归一化”。** 用户后来要求的“每个正净面积事件先归一化、零/负面积单列”是不同观测量；本次没有悄悄替换，也不声称 r4 已实现它。详见 [方法定义](docs/METHODS.zh.md)。
 3. `configs/historical` 是复现历史样本的配置，**不是推荐的修正生产配置**：PbPb 仍为 A=207、两系统衰变列表仍有差异。修正这些属于物理变更，需要新样本和独立版本，见 [已知问题](docs/KNOWN_ISSUES.zh.md)。
 
 ## 目录
 
 ```text
+dphi/                Δφ 文章的事件、分片、统计、绘图入口；不依赖 r4
 configs/historical/    原样 PbPb、OO、hq.i 参数
 simulation/           共用的 PbPb/OO 原生生成器入口和 ROOT 验证器
 workflow/core.py      来源证据、唯一粲载体联接、运动学、电荷及多重数

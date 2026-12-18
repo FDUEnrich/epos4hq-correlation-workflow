@@ -1,7 +1,10 @@
 PYTHON ?= python3
 
-.PHONY: test verify-reference legacy-test regression-test
-test: verify-reference legacy-test regression-test
+.PHONY: test verify-reference legacy-test regression-test dphi-test
+test: verify-reference legacy-test regression-test dphi-test
+
+dphi-test:
+	"$(PYTHON)" -m unittest -v tests.test_dphi
 
 verify-reference:
 	"$(PYTHON)" scripts/verify_reference.py
